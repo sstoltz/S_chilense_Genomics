@@ -18,9 +18,11 @@
 module load bwa/0.7.17
 module load samtools/1.18
 
-#bwa index -a is S_chilense_Hirise.fasta #only index the genome once :)
+#only index the genome once, then comment out the line :)
+#bwa index -a is S_chilense_Hirise.fasta #This line doesn't work with Hirise genome, maybe because its too large? Use bwtsw command below. 
 #bwa index -a bwtsw S_chilense_Hirise.fasta #Used bwtsw to index because genome was too big for "is" setting.
 
+#In this script, i replicated it many times to run different samples at once. You can use an array instead, but I didn't do that here. 
 
 # --- Define paths ---
 REF="/home/sstoltz/projects/def-gagnoned/sstoltz/herbarium_collection/leehom/S_chilense_Hirise.fasta"
