@@ -13,3 +13,16 @@ END {
   }
 }
 ' insert_size_metrics_*.txt > insert_size_means.txt
+
+
+#Then I also calculated medians because I think this is actually the correct form to present this data... 
+for f in insert_size_metrics_*.txt; do
+  sample=$(echo "$f" | sed -E 's/.*_([0-9]+)\.txt/\1/')
+  median=$(sort -n "$f" | awk '
+    { a[NR] = $1 }
+    END {
+      if (NR % 2) print a[(NR+1)/2]
+      else print (a[NR/2] + a[NR/2 + 1]) / 2
+    }')
+  echo -e "${sample}\t${median}"
+done > insert_size_medians.txt
