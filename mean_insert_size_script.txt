@@ -1,0 +1,15 @@
+#This is a little chunk of code I used in the command line to calculate the mean insert size of each herbarium sample from the .txt output of G. Renaud's insertsize program. 
+#It puts the mean next to the sample number in a seperate file "insert_size_means.txt".
+
+awk '
+{
+  sum[FILENAME] += $1
+  count[FILENAME]++
+}
+END {
+  for (f in sum) {
+    if (match(f, /_([0-9]+)\.txt$/, a))
+      print a[1] "\t" sum[f]/count[f]
+  }
+}
+' insert_size_metrics_*.txt > insert_size_means.txt
