@@ -20,7 +20,7 @@ module load samtools/1.18
 
 #only index the genome once, then comment out the line :)
 #bwa index -a is S_chilense_Hirise.fasta #This line doesn't work with Hirise genome, maybe because its too large? Use bwtsw command below. 
-#bwa index -a bwtsw S_chilense_Hirise.fasta #Used bwtsw to index because genome was too big for "is" setting.
+bwa index -a bwtsw S_chilense_Hirise.fasta #Used bwtsw to index because genome was too big for "is" setting.
 
 #In this script, i replicated it many times to run different samples at once. You can use an array instead, but I didn't do that here. 
 
@@ -45,7 +45,31 @@ samtools merge -o "${OUTDIR}/${SAMP}.bam" \
         <( nice -n 19 bwa aln -n 0.01 -o 2 -l 16500 -t 16 "$REF" "${SAMP}_r2.fq.gz" ) \
         "${SAMP}_r1.fq.gz" "${SAMP}_r2.fq.gz" | samtools sort -@ 8 - )
 
+
 # --- Index BAM file ---
 samtools index "${OUTDIR}/${SAMP}.bam"
 
 echo "Finished alignment for ${SAMP} at $(date)"
+
+
+#For field samples I used a different bwa command because I didnt have all the Leehom output files to merge, like for the herbarium samples:
+#REF="/home/sstoltz/projects/def-gagnoned/sstoltz/field_collection/S_chilense_Hirise.fasta"
+#WORKDIR="/home/sstoltz/projects/def-gagnoned/sstoltz/field_collection"
+#OUTDIR="/home/sstoltz/projects/def-gagnoned/sstoltz/field_collection/bwa_out"
+#SAMP="64_321-01"
+
+#mkdir -p "$OUTDIR" logs
+#cd "$WORKDIR" || exit 1
+
+# --- Run only paired-end alignment because these field samples don't need to be run through Leehom ---
+#echo "Starting alignment for ${SAMP} at $(date)"
+
+#samtools sort -@ 8 \
+#  <( nice -n 19 bwa sampe "$REF" \
+#        <( nice -n 19 bwa aln -n 0.01 -o 2 -l 16500 -t 16 "$REF" "${SAMP}_R1.fq.gz" ) \
+#        <( nice -n 19 bwa aln -n 0.01 -o 2 -l 16500 -t 16 "$REF" "${SAMP}_R2.fq.gz" ) \
+#        "${SAMP}_R1.fq.gz" "${SAMP}_R2.fq.gz" ) \
+#  -o "${OUTDIR}/${SAMP}.bam"
+
+# --- Index BAM file ---
+#samtools index "${OUTDIR}/${SAMP}.bam"
