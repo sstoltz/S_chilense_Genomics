@@ -1,4 +1,4 @@
-#This is a little chunk of code I used in the command line to calculate the mean insert size of each herbarium sample from the .txt output of G. Renaud's insertsize program. 
+#This is a little chunk of code I used in the linux command line to calculate the mean insert size of each herbarium sample from the .txt output of G. Renaud's insertsize program. 
 #It puts the mean next to the sample number in a seperate file "insert_size_means.txt".
 
 awk '
@@ -15,7 +15,7 @@ END {
 ' insert_size_metrics_*.txt > insert_size_means.txt
 
 
-#Then I also calculated medians because I think this is actually the correct form to present this data... 
+#Then I also calculated medians because I think this is actually the correct form to present this data... Update - I went with medians, not means.
 for f in insert_size_metrics_*.txt; do
   sample=$(echo "$f" | sed -E 's/.*_([0-9]+)\.txt/\1/')
   median=$(sort -n "$f" | awk '
