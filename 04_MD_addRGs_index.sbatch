@@ -17,4 +17,4 @@ module load bamtools/2.5.2
 
 
 cores = 4
-sh MD_addRGs_index_01.sh -c $cores
+sh MD_addRGs_index_04.sh -c $cores
