@@ -5,3 +5,9 @@ All files were written between October 2025 and March 2026.
 
 For ease of interpretation, when file names begin with '##_', this indicates an executable file which may or may not call another file in this repository (only will if the '##' matches with the end of a file name also in this repository).  
 
+Sample info:
+Herbarium samples were collected between 1925-2009 (N=46). 
+Field samples were collected in 2022 (N=12).
+Outgroup samples (Total N=21, from 2 neighbouring populations of the southern highland locality).
+
+File/script info:
