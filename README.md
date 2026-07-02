@@ -1,4 +1,4 @@
-Welcome,
+Welcome to the S_chilense_Genomics repository,
 
 This repository includes the scripts used to process WGS files from field- and herbarium-collected samples of Solanum chilense as well as an outgroup which originates from a different locality than the main sample set. Field- and herbarium-collected samples originate from the southern coastal locality in Chile. The intraspecific outgroup of S. chilense corresponding to southern highland locality were contributed by Remco Stam from Kiel University. 
 All files were written between October 2025 and March 2026.  
