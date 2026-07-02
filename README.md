@@ -11,3 +11,5 @@ Field samples were collected in 2022 (N=12).
 Outgroup samples (Total N=21, from 2 neighbouring populations of the southern highland locality).
 
 File/script info:
+
+"00_Bulk_Leehom_script1.sh" 
