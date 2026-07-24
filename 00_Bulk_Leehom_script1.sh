@@ -9,20 +9,50 @@
 #SBATCH --mail-type=END
 #SBATCH --mail-type=FAIL
 
-#The following script is for cleaning reads with the program leeHom, on ancient DNA settings, originally written by - Edeline Gagnon- 26 Mars 2024
+#The following script is for cleaning reads with the program leeHom, on ancient DNA settings, originally written by - Edeline Gagnon- 26th of March 2024, modified by Sophia Stoltz in October 2025.
 
 #Load relevant modules
 module load apptainer/1.3.5
 
 #running this from the correct folder - in my case, /scratch/sstoltz/fastqfiles/herbarium_collection/.
-#cd ./herbarium_collection/
+cd ./herbarium_collection/
 
-#LeeHom script
-apptainer exec --bind /scratch:/scratch \
-/scratch/sstoltz/grenaud-tools.sif \
-leeHom --ancientdna --auto -t 3 \
--fq1 119_R1.fq.gz -fq2 119_R2.fq.gz \
--fqo 119_Leehom 
+# Run LeeHom on all paired FASTQ files in the directory
+for R1 in *_R1.fq.gz; do
+
+    # Skip if no files match
+    [[ -e "$R1" ]] || continue
+
+    # Get sample name (everything before _R1.fq.gz)
+    SAMPLE=${R1%_R1.fq.gz}
+    R2="${SAMPLE}_R2.fq.gz"
+
+    # Check that the matching R2 exists
+    if [[ ! -f "$R2" ]]; then
+        echo "Warning: Missing $R2. Skipping $SAMPLE."
+        continue
+    fi
+
+    echo "Processing $SAMPLE..."
+
+    apptainer exec --bind /scratch:/scratch \
+        /scratch/sstoltz/grenaud-tools.sif \
+        leeHom --ancientdna --auto -t 3 \
+        -fq1 "$R1" \
+        -fq2 "$R2" \
+        -fqo "${SAMPLE}_LeeHom"
+
+done
+
+echo "All LeeHom jobs have completed."
+
+# Below are some old Leehom commands I used which don't use a loop. These can be useful if you only want to do a couple samples and they each take 3 threads to run:
+
+#apptainer exec --bind /scratch:/scratch \
+#/scratch/sstoltz/grenaud-tools.sif \
+#leeHom --ancientdna --auto -t 3 \
+#-fq1 119_R1.fq.gz -fq2 119_R2.fq.gz \
+#-fqo 119_Leehom 
 
 #apptainer exec --bind /scratch:/scratch \
 #/scratch/sstoltz/fastqfiles/herbarium_collection/grenaud-tools.sif \
@@ -30,54 +60,6 @@ leeHom --ancientdna --auto -t 3 \
 #-fq1 120_R1.fq.gz -fq2 120_R2.fq.gz \
 #-fqo /scratch/sstoltz/fastqfiles/herbarium_collection/leehom/120_Leehom &
 
-#apptainer exec --bind /scratch:/scratch \
-#/scratch/sstoltz/fastqfiles/herbarium_collection/grenaud-tools.sif \
-#leeHom --ancientdna --auto -t 3 \
-#-fq1 121_R1.fq.gz -fq2 121_R2.fq.gz \
-#-fqo /scratch/sstoltz/fastqfiles/herbarium_collection/leehom/121_Leehom &
-
-#apptainer exec --bind /scratch:/scratch \
-#/scratch/sstoltz/fastqfiles/herbarium_collection/grenaud-tools.sif \
-#leeHom --ancientdna --auto -t 3 \
-#-fq1 129_R1.fq.gz -fq2 129_R2.fq.gz \
-#-fqo /scratch/sstoltz/fastqfiles/herbarium_collection/leehom/129_Leehom &
-
-#apptainer exec --bind /scratch:/scratch \
-#/scratch/sstoltz/fastqfiles/herbarium_collection/grenaud-tools.sif \
-#leeHom --ancientdna --auto -t 3 \
-#-fq1 191_R1.fq.gz -fq2 191_R2.fq.gz \
-#-fqo /scratch/sstoltz/fastqfiles/herbarium_collection/leehom/191_Leehom &
-
-#apptainer exec --bind /scratch:/scratch \
-#/scratch/sstoltz/fastqfiles/herbarium_collection/grenaud-tools.sif \
-#leeHom --ancientdna --auto -t 3 \
-#-fq1 192_R1.fq.gz -fq2 192_R2.fq.gz \
-#-fqo /scratch/sstoltz/fastqfiles/herbarium_collection/leehom/192_Leehom &
-
-#apptainer exec --bind /scratch:/scratch \
-#/scratch/sstoltz/fastqfiles/herbarium_collection/grenaud-tools.sif \
-#leeHom --ancientdna --auto -t 3 \
-#-fq1 193_R1.fq.gz -fq2 193_R2.fq.gz \
-#-fqo /scratch/sstoltz/fastqfiles/herbarium_collection/leehom/193_Leehom &
-
-#apptainer exec --bind /scratch:/scratch \
-#/scratch/sstoltz/fastqfiles/herbarium_collection/grenaud-tools.sif \
-#leeHom --ancientdna --auto -t 3 \
-#-fq1 194_R1.fq.gz -fq2 194_R2.fq.gz \
-#-fqo /scratch/sstoltz/fastqfiles/herbarium_collection/leehom/194_Leehom &
-
-#apptainer exec --bind /scratch:/scratch \
-#/scratch/sstoltz/fastqfiles/herbarium_collection/grenaud-tools.sif \
-#leeHom --ancientdna --auto -t 3 \
-#-fq1 195_R1.fq.gz -fq2 195_R2.fq.gz \
-#-fqo /scratch/sstoltz/fastqfiles/herbarium_collection/leehom/195_Leehom &
-
-#apptainer exec --bind /scratch:/scratch \
-#/scratch/sstoltz/fastqfiles/herbarium_collection/grenaud-tools.sif \
-#leeHom --ancientdna --auto -t 3 \
-#-fq1 196_R1.fq.gz -fq2 196_R2.fq.gz \
-#-fqo /scratch/sstoltz/fastqfiles/herbarium_collection/leehom/196_Leehom &
-
-wait
-echo "All Leehom scripts have completed."
+#wait
+#echo "All Leehom scripts have completed."
 
