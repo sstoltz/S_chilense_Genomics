@@ -1,15 +1,284 @@
-Welcome to the S_chilense_Genomics repository,
+<!DOCTYPE html>
+<html lang="en">
 
-This repository includes the scripts used to process WGS files from field- and herbarium-collected samples of Solanum chilense as well as an outgroup which originates from a different locality than the main sample set. Field- and herbarium-collected samples originate from the southern coastal locality in Chile. The intraspecific outgroup of S. chilense corresponding to southern highland locality were contributed by Remco Stam from Kiel University. 
-All files were written between October 2025 and March 2026.  
+<head>
+<meta charset="UTF-8">
+<title>S_chilense_Genomics Repository</title>
 
-For ease of interpretation, when file names begin with '##_', this indicates an executable file which may or may not call another file in this repository (only will if the '##' matches with the end of a file name also in this repository).  
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    margin: 40px;
+    max-width: 1200px;
+    color: #333;
+}
 
-Sample info:
-Herbarium samples were collected between 1925-2009 (N=46). 
-Field samples were collected in 2022 (N=12).
-Outgroup samples (Total N=21, from 2 neighbouring populations of the southern highland locality).
+h1 {
+    color: #2c3e50;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+}
 
-File/script info:
+h2 {
+    color: #34495e;
+    margin-top: 35px;
+}
 
-"00_Bulk_Leehom_script1.sh" 
+h3 {
+    color: #1a5276;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #f2f2f2;
+    text-align: left;
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+
+td {
+    padding: 12px;
+    vertical-align: top;
+    border: 1px solid #ccc;
+}
+
+.script-name {
+    font-weight: bold;
+    color: #1a5276;
+    white-space: nowrap;
+}
+
+code {
+    background-color: #f5f5f5;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.note {
+    background-color: #f8f9fa;
+    border-left: 4px solid #1a5276;
+    padding: 10px 15px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<h1><i>Solanum chilense</i> Genomics Repository</h1>
+
+
+<h2>Repository Overview</h2>
+
+<p>
+Welcome to the <code>S_chilense_Genomics</code> repository. This repository contains
+the scripts used to process whole-genome sequencing (WGS) data from field- and
+herbarium-collected samples of <i>Solanum chilense</i>, as well as reference and
+outgroup sample sets originating from multiple localities across the species range.
+</p>
+
+<p>
+Field- and herbarium-collected samples originate from the southern coastal locality
+of Chile. Additional intraspecific outgroup samples representing southern coastal,
+southern highland, and central localities were contributed by Remco Stam
+(Kiel University). All scripts in this repository were written between October 2025
+and July 2026.
+</p>
+
+
+<h2>File Naming Convention</h2>
+
+<div class="note">
+<p>
+For ease of interpretation, files beginning with <code>##_</code> indicate executable
+scripts. These files may call additional scripts within the repository if another
+file exists with a matching suffix corresponding to the script name.
+</p>
+</div>
+
+
+<h2>Sample Information</h2>
+
+<p>
+Herbarium samples were collected between 1925–2009 (<b>N = 46</b>), while field
+samples were collected in 2022 (<b>N = 12</b>).
+</p>
+
+<p>
+Additional outgroup samples were obtained from the Tomato Genetics Resource Center
+(TGRC), consisting of 66 germplasm accessions representing three of the four
+previously defined <i>S. chilense</i> metapopulations (Böndel et al., 2015):
+southern coastal (SC), southern highland (SH), and central (C).
+</p>
+
+<p>
+Each metapopulation was represented by two populations. Sampling years and sample
+sizes are listed below:
+</p>
+
+<table>
+
+<tr>
+<th>Population</th>
+<th>Year</th>
+<th>Sample Size (N)</th>
+</tr>
+
+<tr>
+<td>SC-LA4107</td>
+<td>2001</td>
+<td>12</td>
+</tr>
+
+<tr>
+<td>SC-LA2932</td>
+<td>1988</td>
+<td>11</td>
+</tr>
+
+<tr>
+<td>SH-LA4117</td>
+<td>2001</td>
+<td>10</td>
+</tr>
+
+<tr>
+<td>SH-LA4330</td>
+<td>2005</td>
+<td>11</td>
+</tr>
+
+<tr>
+<td>C-LA1963</td>
+<td>1979</td>
+<td>11</td>
+</tr>
+
+<tr>
+<td>C-LA3111</td>
+<td>1991</td>
+<td>11</td>
+</tr>
+
+</table>
+
+
+
+<h2>Processing Pipeline Scripts</h2>
+
+
+<table>
+
+<tr>
+<th>Script</th>
+<th>Description</th>
+</tr>
+
+
+<tr>
+<td class="script-name">00_Bulk_Leehom_script1.sh</td>
+<td>
+Executes LeeHom within an Apptainer container on a SLURM-managed HPC system to
+clean paired-end sequencing reads. It merges overlapping read pairs and removes
+adapter contamination using ancient DNA-specific parameters, producing cleaned
+FASTQ files for downstream mapping and assembly.
+</td>
+</tr>
+
+
+<tr>
+<td class="script-name">01_bwa_script-fieldandherb.sh</td>
+<td>
+Aligns LeeHom-cleaned sequencing reads from individual samples to the
+<i>Solanum chilense</i> HiRise reference genome using <code>bwa aln</code> with
+parameters optimized for short, fragmented ancient/herbarium DNA. Merged
+single-end and paired-end reads are aligned separately, sorted, merged using
+samtools, and indexed for downstream analyses. A modified paired-end-only workflow
+for field-collected samples is included.
+</td>
+</tr>
+
+
+<tr>
+<td class="script-name">02_trim_bam.sbatch</td>
+<td>
+Clips 1 bp from both the 5' and 3' ends of herbarium BAM files due to technical
+artifacts observed during ancient DNA validation. Initial <code>mapDamage2</code>
+analyses did not show expected depurination and deamination patterns, but instead
+showed unexpected reductions in terminal damage frequencies. Since no biological
+explanation was identified, all herbarium reads were trimmed by 1 bp at each end
+to reduce potential technical artifacts.
+</td>
+</tr>
+
+
+<tr>
+<td class="script-name">03-1_alignstats.sbatch</td>
+<td>
+SLURM submission script used to execute <code>alignstats_03.sh</code> on the HPC
+cluster.
+</td>
+</tr>
+
+
+<tr>
+<td class="script-name">03-2_mean_insert_size_script.txt</td>
+<td>
+Summarizes insert size distributions generated by G. Renaud's
+<code>insertsize</code> program. This script is executed directly from the
+command line rather than submitted through SLURM. It extracts sample identifiers,
+calculates mean and median insert sizes, and writes results to
+<code>insert_size_means.txt</code> and <code>insert_size_medians.txt</code>.
+Median insert size values were used for downstream analyses because they are less
+sensitive to outliers.
+</td>
+</tr>
+
+
+<tr>
+<td class="script-name">04_MD_addRGs_index.sbatch</td>
+<td>
+SLURM submission script used to execute
+<code>MD_addRGs_index_04.sh</code>.
+</td>
+</tr>
+
+
+<tr>
+<td class="script-name">MD_addRGs_index_04.sh</td>
+<td>
+Adds read group information to aligned BAM files using Picard
+<code>AddOrReplaceReadGroups</code>, assigning metadata tags based on sample
+origin (field or herbarium). PCR duplicates are then identified using Picard
+<code>MarkDuplicates</code> while retaining duplicate reads. Final BAM files
+contain read group metadata and duplicate annotations required for downstream
+population genomic analyses.
+</td>
+</tr>
+
+
+<tr>
+<td class="script-name">alignstats_03.sh</td>
+<td>
+Calculates alignment statistics for sorted BAM files ending in
+<code>_Leehom_trim1bp.sorted.bam</code> using samtools. For each sample, the script
+generates <code>idxstats</code> (mapped reads per reference sequence),
+<code>flagstat</code> (alignment summary statistics), and per-base depth files,
+and calculates mean genome-wide sequencing depth.
+</td>
+</tr>
+
+
+</table>
+
+
+</body>
+</html>
