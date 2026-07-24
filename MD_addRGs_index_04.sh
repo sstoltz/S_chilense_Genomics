@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #Add read groups based on collection group -- Herb vs Field
-#In this file I am working with field samples so the tag will be SchilField. 
+#In this file I am working with field samples so the tag will be SchilField, but for herbarium samples the "RGPU" field can be changed to "SchilHerb". 
 ls *.bam | sed 's/.bam//' | \
         parallel -j 4 \
                 java -Xmx4g -jar $EBROOTPICARD/picard.jar AddOrReplaceReadGroups \
@@ -26,7 +26,7 @@ ls *_RG.bam | sed 's/_RG.bam//' | \
                   VALIDATION_STRINGENCY=LENIENT \
                   TMP_DIR=$SCRATCH/picard_tmp
 
-#for file in *_RG_MD_Leehom.bam; do
+for file in *_RG_MD.bam; do
     # Run samtools index command
-#    samtools index "$file"
-#done
+    samtools index "$file"
+done
