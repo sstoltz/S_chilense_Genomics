@@ -172,6 +172,9 @@ plink2 \
   --pca allele-wts \
   --out merged_all.SChilense.outgroup.biallelic.12scaffolds.PCA
 
+#####################################################################################################################
+# Admixture Analysis
+#####################################################################################################################
 #Below this outputs a linkage pruned .bed file from the plink pgen file.
 plink2 --pfile merged_all.SChilense.outgroup.biallelic.12scaffolds.pruned --make-bed --out merged_all.SChilense.outgroup.biallelic.12scaffolds.pruned
 
@@ -187,10 +190,7 @@ awk '{
 cp merged_all.SChilense.outgroup.biallelic.12scaffolds.pruned.bed merged_all.SChilense.outgroup.biallelic.12scaffolds.pruned.fixed.bed
 cp merged_all.SChilense.outgroup.biallelic.12scaffolds.pruned.fam merged_all.SChilense.outgroup.biallelic.12scaffolds.pruned.fixed.fam
 
-#####################################################################################################################
-# Admixture Analysis
-#####################################################################################################################
-#First, I make a directory for my admixture output.
+#Then, I make a directory for my admixture output.
 mkdir -p admixture_all_12scaffolds_pruned
 #Run loop of 8 parallel jobs at a time for admixture, on K=1 to K=10 with 20 reps each, where --cv causes it to compute the cv errors to compute the best K from. 
 #--seed and $RANDOM had to be there so it didnt output the same output every single time.
@@ -205,7 +205,7 @@ admixture --cv --seed $RANDOM $BEDPREFIX $K > admixture_all_12scaffolds_pruned/l
 #####################################################################################################################
 #Based on the PCA and structure analyses, we found out that samples 94 and 129 were closely aligned with the outgroup from Tocopillo, so these were excluded from
 #further analyses. Here i begin by excluding them from the data of herbarium, field and the SH outgroup that I will use for Treemix and GRoSS, make sure 
-#The resulting file is biallelic and linkage pruned:
+#The resulting file is biallelic and linkage pruned to reduce redundancy among linked SNPs and generate a set of approximately independent markers for population graph inference in Treemix:
 
 bcftools view -s ^94,129 -Oz -o merged.aDNA.noToco.outgroup.12scaffolds.vcf.gz merged.aDNA.modern.MaxDP42.outgroup.biallelic.12scaffolds.vcf.gz
 bcftools index merged.aDNA.noToco.outgroup.12scaffolds.vcf.gz
