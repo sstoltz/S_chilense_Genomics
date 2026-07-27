@@ -2,7 +2,7 @@
 #SBATCH --account=def-gagnoned
 #SBATCH --mem=40G
 #SBATCH --cpus-per-task=16
-#SBATCH --output=logs/log_combine_VCFs_05_%J.out
+#SBATCH --output=logs/log_LDprune_06_%J.out
 #SBATCH --time=0-05:55 #DD-HH:MM
 #SBATCH --mail-user=sstoltz@uoguelph.ca
 #SBATCH --mail-type=BEGIN
