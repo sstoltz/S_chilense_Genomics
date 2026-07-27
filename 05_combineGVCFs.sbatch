@@ -17,4 +17,5 @@ module load bamtools/2.5.2
 module load gatk/4.4.0.0
 module load r
 
-sh combineGVCFs_05.sh
+sh combineGVCFs_05-1.sh
+sh LDprune_05-2.sh
