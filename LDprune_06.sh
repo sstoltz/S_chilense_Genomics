@@ -231,56 +231,42 @@ plink2 \
   --make-pgen \
   --out merged.SChilense.noToco.outgroup.biallelic.12scaffolds.pruned
 
-#Now here i make a .bed file using plink2 out of the vcf that not pruned so i can use it in GRoSS.
-plink2 --vcf merged.aDNA.noToco.MaxDP42.outgroup.biallelic.12scaffolds.vcf.gz --make-bed --out merged.SChilense.noToco.outgroup.biallelic.12scaffolds
-#plink2 --pfile merged.SChilense.noToco.centraloutgroup.biallelic.12scaffolds.pruned --make-bed --out merged.SChilense.noToco.centraloutgroup.biallelic.12scaffolds.pruned
-
+#####################################################################################################################
+# Treemix
+#####################################################################################################################
+#Here I use the linkage pruned pgen/pfile and make a .bed file out of it for input into Treemix. 
+plink2 --pfile merged.SChilense.noToco.outgroup.biallelic.12scaffolds.pruned --make-bed --out merged.SChilense.noToco.outgroup.biallelic.12scaffolds.pruned
 
 #Here using glactools by G. Renaud to transition plink2 format to allele count file for treemix:
-#glactools bplink2acf --fai S_chilense_Hirise.fasta.fai merged.SChilense.noToco.centraloutgroup.biallelic.12scaffolds.pruned > chilense.centraloutgroup_noToco_pruned.acf
-#glactools bplink2acf --fai S_chilense_Hirise.fasta.fai merged.SChilense.noToco.centraloutgroup.biallelic.12scaffolds > chilense.centraloutgroup_noToco.acf
+glactools bplink2acf --fai S_chilense_Hirise.fasta.fai merged.SChilense.noToco.outgroup.biallelic.12scaffolds.pruned > chilense.outgroup_noToco_pruned.acf
 
+#See popmap-herbsplit-1.txt file to see how it lists all individual names in column 1 and then all population names in column 2.
+glactools meld -f popmap-herbsplit-1.txt chilense.outgroup_noToco_pruned.acf > chilense.pop.outgroup.noToco.pruned.acf
+glactools acf2treemix --noroot chilense.pop.outgroup.noToco.pruned.acf | gzip > treemix_input.noToco.txt.gz
 
-#before I do this i need to make sure its biallelic snps and that there are only 12 scaffolds... or else it gets troublesome.
-
-#glactools meld -f popmap-herbsplit.txt chilense.centraloutgroup_noToco_pruned.acf > chilense.pop.centraloutgroup.noToco.pruned.acf
-#glactools acf2treemix --noroot chilense.pop.centraloutgroup.noToco.pruned.acf | gzip > treemix_input.central.noToco.txt.gz
-
-#glactools meld -f popmap.all.txt chilense_all.acf > chilense.pop.all.acf
-#glactools meld -f popmap.txt chilense.acf > chilense.pop.acf
-#Program acf2treemix wrote 1396 out of 358185 terminated gracefully
-#glactools acf2treemix --noroot chilense.pop.Paposo-Taltal.acf | gzip > treemix_input-1.txt.gz
-#treemix -i treemix_input.txt.gz -root SH -k 500 -m 0 -o treemix_out_m0
-#treemix -i treemix_input.txt.gz -root SH -k 500 -m 1 -o treemix_out_m1
-#treemix -i treemix_input.txt.gz -root SH -k 500 -m 2 -o treemix_out_m2
-#treemix -i treemix_input.txt.gz -root SH -k 500 -m 3 -o treemix_out_m3
-#treemix -i treemix_input.txt.gz -root SH -k 500 -m 4 -o treemix_out_m4
-#treemix -i treemix_input.txt.gz -root SH -k 500 -m 5 -o treemix_out_m5
-treemix -i treemix_input.central.noToco.txt.gz -root Central -k 500 -m 0 -o treemix_out.central.noToco_m0
-treemix -i treemix_input.central.noToco.txt.gz -root Central -k 500 -m 1 -o treemix_out.central.noToco_m1
-treemix -i treemix_input.central.noToco.txt.gz -root Central -k 500 -m 2 -o treemix_out.central.noToco_m2
-treemix -i treemix_input.central.noToco.txt.gz -root Central -k 500 -m 3 -o treemix_out.central.noToco_m3
-treemix -i treemix_input.central.noToco.txt.gz -root Central -k 500 -m 4 -o treemix_out.central.noToco_m4
-treemix -i treemix_input.central.noToco.txt.gz -root Central -k 500 -m 5 -o treemix_out.central.noToco_m5
+treemix -i treemix_input.noToco.txt.gz -root SH -k 500 -m 0 -o treemix_out.noToco_m0
+treemix -i treemix_input.noToco.txt.gz -root SH -k 500 -m 1 -o treemix_out.noToco_m1
+treemix -i treemix_input.noToco.txt.gz -root SH -k 500 -m 2 -o treemix_out.noToco_m2
+treemix -i treemix_input.noToco.txt.gz -root SH -k 500 -m 3 -o treemix_out.noToco_m3
+treemix -i treemix_input.noToco.txt.gz -root SH -k 500 -m 4 -o treemix_out.noToco_m4
+treemix -i treemix_input.noToco.txt.gz -root SH -k 500 -m 5 -o treemix_out.noToco_m5
 echo "Finished Treemix Runs"
 
+#####################################################################################################################
+# GRoSS
+#####################################################################################################################
+#Now here i make a .bed file using plink2 out of the vcf that not pruned so i can use it in GRoSS and then use glactools to convert from bed to acf.
+plink2 --vcf merged.aDNA.noToco.MaxDP42.outgroup.biallelic.12scaffolds.vcf.gz --make-bed --out merged.SChilense.noToco.outgroup.biallelic.12scaffolds
+glactools bplink2acf --fai S_chilense_Hirise.fasta.fai merged.SChilense.noToco.outgroup.biallelic.12scaffolds > chilense.outgroup_noToco.acf
+
 #Use glactools to convert acf to gross format by Fernando Racimo.
-#glactools acf2gross --noroot chilense.pop.acf > chilense.pop.gross.txt
-glactools meld -f popmap-herbsplit.txt chilense.centraloutgroup_noToco.acf > chilense.pop.centraloutgroup.noToco.acf
-glactools acf2gross --noroot chilense.pop.centraloutgroup.noToco.acf > chilense.centraloutgroup.pop.gross.txt
+#See popmap-herbsplit-1.txt file to see how it lists all individual names in column 1 and then all population names in column 2.
+glactools meld -f popmap-herbsplit-1.txt chilense.outgroup_noToco.acf > chilense.pop.outgroup.noToco.acf
+glactools acf2gross --noroot chilense.pop.outgroup.noToco.acf > chilense.outgroup.pop.gross.txt
 
-#cd GRoSS
-#Rscript GRoSS.R -e ../chilense.pop.all.gross.txt -r ../gross_m1_input.graph -o ../chilense.gross.stats.tsv -s
-#Rscript GRoSS.R -e ../chilense.pop.gross.txt -r ../gross.noToco_m1_input.graph -o ../chilense.noToco.m1.noprune.gross.stats.tsv -s
-#Rscript GRoSS.R -e ../chilense.centraloutgroup.pop.gross.txt -r ../gross.noToco_m2_centraloutgroup.input.graph -o ../chilense.noToco.m2.centraloutgroup.noprune.gross.stats.tsv -s
-#Above I was getting errors because you have to run gross within its directory... hopefully this works. 
+#Move into GRoSS directory is needed to run the GRoSS.R R script. 
+cd GRoSS
+Rscript GRoSS.R -e ../chilense.outgroup.pop.gross.txt -r ../gross.noToco_m1_outgroup.input.graph -o ../chilense.noToco.m1.outgroup.noprune.gross.stats.tsv -s
 
-#Use glactools to generate input from plink to BetaScan
-glactools acf2betascan chilense.centraloutgroup_noToco.acf | gzip > chilense.centraloutgroup_noToco.beta.gz
-glactools acf2betascan chilense.centraloutgroup_noToco.acf | gzip > chilense.SHoutgroup_noToco.beta.gz
 
-#This line below creates a .vcf from the linkage pruned file and so i can use this for my sPCA:
-#plink2 --pfile merged.SChilense.MaxDP42.PCA.final --allow-extra-chr --export vcf id-paste=iid  --out merged.SChilense.allpruned
-#bgzip merged.SChilense.allpruned.vcf
-#tabix -p vcf merged.SChilense.allpruned.vcf.gz
 
