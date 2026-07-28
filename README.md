@@ -1,4 +1,4 @@
-<h1><i>Solanum chilense</i> Genomics Repository</h1>
+<h1><i> chilense</i> Genomics Repository</h1>
 
 <h2>Repository Overview</h2>
 
@@ -117,7 +117,7 @@ FASTQ files for downstream mapping and assembly.
 <td nowrap width="350"><b>01_bwa_script-fieldandherb.sh</b></td>
 <td>
 Aligns LeeHom-cleaned sequencing reads from individual samples to the
-<i>Solanum chilense</i> HiRise reference genome using <code>bwa aln</code> with
+<i> chilense</i> HiRise reference genome using <code>bwa aln</code> with
 parameters optimized for short, fragmented ancient/herbarium DNA. Merged
 single-end and paired-end reads are aligned separately, sorted, merged using
 samtools, and indexed for downstream analyses. A modified paired-end-only workflow
@@ -215,7 +215,7 @@ SLURM submission script used to execute
 <tr>
 <td nowrap width="350"><b>LDprune-PopStructure-Demography_05-2.sh</b></td>
 <td>
-This script processes filtered whole-genome SNP data from historical herbarium and contemporary <i>Solanum chilense</i> samples for downstream population genomic analyses. The workflow includes sequencing depth assessment (VCFtools), linkage disequilibrium pruning (PLINK2), principal components analysis (PCA), ADMIXTURE population structure analyses, merging with Southern Coastal, Southern Highland and Central reference populations, filtering to the 12 largest scaffolds, preparation of TreeMix input files using glactools, maximum-likelihood population graph inference with TreeMix, and genome-wide scans for positive selection using GRoSS. The script also generates all intermediate files required for these analyses, including PLINK, allele count (ACF), and TreeMix formats.
+This script processes filtered whole-genome SNP data from historical herbarium and contemporary <i> chilense</i> samples for downstream population genomic analyses. The workflow includes sequencing depth assessment in <code>VCFtools</code>, linkage disequilibrium pruning and principal components analysis (PCA) using <code>PLINK2</code>, <code>ADMIXTURE</code> population structure analyses, merging with Southern Coastal, Southern Highland and Central reference populations, filtering to the 12 largest scaffolds, preparation of <code>TreeMix</code> input files using <code>glactools</code>, maximum-likelihood population graph inference with <code>TreeMix</code>, and genome-wide scans for positive selection using <code>GRoSS</code>. The script also generates all intermediate files required for these analyses, including <code>PLINK2</code>, allele count (ACF), and <code>TreeMix</code> formats.
 </td>
 </tr>
 
@@ -248,7 +248,7 @@ and calculates mean genome-wide sequencing depth.
 <tr>
 <td nowrap width="350"><b>betascan_stats_08.sh</b></td>
 <td>
-Pipeline for detecting signatures of balancing selection in Solanum chilense using BetaScan. The script filters biallelic SNPs by allele representation and minor allele frequency, converts VCF files to BetaScan-compatible input using PLINK2 and glactools, and performs genome-wide BetaScan analyses on both the complete herbarium and field dataset and four temporal sampling groups (1925–1949, 1950–1974, 1975–1999, and 2000–2024). Analyses are conducted on a per-chromosome basis using a 5 kb smoothing window, after which chromosome-level outputs are merged into genome-wide β-statistic datasets for downstream identification of candidate loci and functional enrichment analyses.
+Pipeline for detecting signatures of balancing selection in <i> chilense</i> using <code>BetaScan</code>. The script filters biallelic SNPs by allele representation and minor allele frequency, converts VCF files to BetaScan-compatible input using <code>PLINK2</code> and <code>glactools</code>, and performs genome-wide BetaScan analyses on both the complete herbarium and field dataset and four temporal sampling groups (1925–1949, 1950–1974, 1975–1999, and 2000–2024). Analyses are conducted on a per-chromosome basis using a 5 kb smoothing window, after which chromosome-level outputs are merged into genome-wide β-statistic datasets for downstream identification of candidate loci and functional enrichment analyses.
 </td>
 </tr>
 
@@ -256,7 +256,7 @@ Pipeline for detecting signatures of balancing selection in Solanum chilense usi
 <tr>
 <td nowrap width="350"><b>combineGVCFs_05-1.sh</b></td>
 <td>
-Pipeline for joint variant discovery and SNP filtering from whole-genome sequencing data in Solanum chilense. The script combines per-sample GVCFs and performs joint genotyping using GATK, followed by extraction of biallelic SNPs, removal of variants near indels, hard filtering based on variant quality metrics, and filtering by minor allele frequency, missingness, and sequencing depth. Low-complexity genomic regions are identified using DustMasker and excluded with BEDTools to generate a final high-quality genome-wide SNP dataset for downstream population genomic analyses.
+Pipeline for joint variant discovery and SNP filtering from whole-genome sequencing data in <i> chilense</i>. The script combines per-sample GVCFs and performs joint genotyping using <code>GATK</code>, followed by extraction of biallelic SNPs, removal of variants near indels, hard filtering based on variant quality metrics, and filtering by minor allele frequency, missingness, and sequencing depth. Low-complexity genomic regions are identified using <code>DustMasker</code> and excluded with <code>BEDTools</code> to generate a final high-quality genome-wide SNP dataset for downstream population genomic analyses.
 </td>
 </tr>
 
@@ -264,14 +264,14 @@ Pipeline for joint variant discovery and SNP filtering from whole-genome sequenc
 <tr>
 <td nowrap width="350"><b>diversity_stats_06.sh</b></td>
 <td>
-Filters the SNP dataset to 12 chromosomes, removes two outlier samples, and partitions individuals by collection year. Calculates windowed nucleotide diversity (π), observed heterozygosity, and Tajima’s D using VCFtools.
+Filters the SNP dataset to 12 chromosomes, removes two outlier samples, and partitions individuals by collection year. Calculates windowed nucleotide diversity (π), observed heterozygosity, and Tajima’s D using <code>VCFtools</code>.
 </td>
 </tr>
 
 <tr>
 <td nowrap width="350"><b>fst_stats_07.sh</b></td>
 <td>
-Runs pairwise Weir and Cockerham FST analyses between temporal groups using VCFtools. The script iterates through all combinations of collection-year bins and estimates genetic differentiation from the filtered SNP dataset.
+Runs pairwise Weir and Cockerham FST analyses between temporal groups using <code>VCFtools</code>. The script iterates through all combinations of collection-year bins and estimates genetic differentiation from the filtered SNP dataset.
 </td>
 </tr>
 
@@ -279,7 +279,7 @@ Runs pairwise Weir and Cockerham FST analyses between temporal groups using VCFt
 <td nowrap width="350"><b>popmap-herbsplit-1.txt</b></td>
 <td>
 List containing two columns, the first includes southern coastal herbarium and field sample names, followed by southern highland sample names, and the second includes the population tags for each sample with the southern coastal herbarium and field samples 
-split by membership to each of four temporal sampling groups (1925–1949, 1950–1974, 1975–1999, and 2000–2024). This file is used as input within <code>LDprune-PopStructure-Demography_05-2.sh</code> for Treemix and GRoSS analyses. 
+split by membership to each of four temporal sampling groups (1925–1949, 1950–1974, 1975–1999, and 2000–2024). This file is used as input within <code>LDprune-PopStructure-Demography_05-2.sh</code> for <code>Treemix</code> and <code>GRoSS</code> analyses. 
 </td>
 </tr>
 
@@ -287,7 +287,7 @@ split by membership to each of four temporal sampling groups (1925–1949, 1950�
 <tr>
 <td nowrap width="350"><b>rohan_stats_09.sh</b></td>
 <td>
-Calculates transition/transversion ratios and runs ROHan on individual BAM files to estimate genome-wide θ and detect runs of homozygosity (ROH). Contemporary samples are analyzed without damage correction, while herbarium samples use sample-specific 5′ and 3′ deamination profiles to account for ancient DNA damage.
+Calculates transition/transversion ratios and runs <code>ROHan</code> on individual BAM files to estimate genome-wide θ and detect runs of homozygosity (ROH). Contemporary samples are analyzed without damage correction, while herbarium samples use sample-specific 5′ and 3′ deamination profiles to account for ancient DNA damage.
 </td>
 </tr>
 
