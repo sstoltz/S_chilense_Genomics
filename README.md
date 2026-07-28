@@ -1,4 +1,4 @@
-<h1><i> chilense</i> Genomics Repository</h1>
+<h1><i>Solanum chilense</i> Genomics Repository</h1>
 
 <h2>Repository Overview</h2>
 
