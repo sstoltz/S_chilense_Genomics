@@ -211,6 +211,15 @@ SLURM submission script used to execute
 </td>
 </tr>
 
+
+<tr>
+<td nowrap width="350"><b>LDprune-PopStructure-Demography_05-2.sh</b></td>
+<td>
+This script processes filtered whole-genome SNP data from historical herbarium and contemporary <i>Solanum chilense</i> samples for downstream population genomic analyses. The workflow includes sequencing depth assessment (VCFtools), linkage disequilibrium pruning (PLINK2), principal components analysis (PCA), ADMIXTURE population structure analyses, merging with Southern Coastal, Southern Highland and Central reference populations, filtering to the 12 largest scaffolds, preparation of TreeMix input files using glactools, maximum-likelihood population graph inference with TreeMix, and genome-wide scans for positive selection using GRoSS. The script also generates all intermediate files required for these analyses, including PLINK, allele count (ACF), and TreeMix formats.
+</td>
+</tr>
+
+
 <tr>
 <td nowrap width="350"><b>MD_addRGs_index_04.sh</b></td>
 <td>
@@ -235,5 +244,51 @@ and calculates mean genome-wide sequencing depth.
 </td>
 </tr>
 
+
+<tr>
+<td nowrap width="350"><b>betascan_stats_08.sh</b></td>
+<td>
+Pipeline for detecting signatures of balancing selection in Solanum chilense using BetaScan. The script filters biallelic SNPs by allele representation and minor allele frequency, converts VCF files to BetaScan-compatible input using PLINK2 and glactools, and performs genome-wide BetaScan analyses on both the complete herbarium and field dataset and four temporal sampling groups (1925–1949, 1950–1974, 1975–1999, and 2000–2024). Analyses are conducted on a per-chromosome basis using a 5 kb smoothing window, after which chromosome-level outputs are merged into genome-wide β-statistic datasets for downstream identification of candidate loci and functional enrichment analyses.
+</td>
+</tr>
+
+
+<tr>
+<td nowrap width="350"><b>combineGVCFs_05-1.sh</b></td>
+<td>
+Pipeline for joint variant discovery and SNP filtering from whole-genome sequencing data in Solanum chilense. The script combines per-sample GVCFs and performs joint genotyping using GATK, followed by extraction of biallelic SNPs, removal of variants near indels, hard filtering based on variant quality metrics, and filtering by minor allele frequency, missingness, and sequencing depth. Low-complexity genomic regions are identified using DustMasker and excluded with BEDTools to generate a final high-quality genome-wide SNP dataset for downstream population genomic analyses.
+</td>
+</tr>
+
+
+<tr>
+<td nowrap width="350"><b>diversity_stats_06.sh</b></td>
+<td>
+Filters the SNP dataset to 12 chromosomes, removes two outlier samples, and partitions individuals by collection year. Calculates windowed nucleotide diversity (π), observed heterozygosity, and Tajima’s D using VCFtools.
+</td>
+</tr>
+
+<tr>
+<td nowrap width="350"><b>fst_stats_07.sh</b></td>
+<td>
+Runs pairwise Weir and Cockerham FST analyses between temporal groups using VCFtools. The script iterates through all combinations of collection-year bins and estimates genetic differentiation from the filtered SNP dataset.
+</td>
+</tr>
+
+<tr>
+<td nowrap width="350"><b>popmap-herbsplit-1.txt</b></td>
+<td>
+List containing two columns, the first includes southern coastal herbarium and field sample names, followed by southern highland sample names, and the second includes the population tags for each sample with the southern coastal herbarium and field samples 
+split by membership to each of four temporal sampling groups (1925–1949, 1950–1974, 1975–1999, and 2000–2024). This file is used as input within <code>LDprune-PopStructure-Demography_05-2.sh</code> for Treemix and GRoSS analyses. 
+</td>
+</tr>
+
+
+<tr>
+<td nowrap width="350"><b>rohan_stats_09.sh</b></td>
+<td>
+Calculates transition/transversion ratios and runs ROHan on individual BAM files to estimate genome-wide θ and detect runs of homozygosity (ROH). Contemporary samples are analyzed without damage correction, while herbarium samples use sample-specific 5′ and 3′ deamination profiles to account for ancient DNA damage.
+</td>
+</tr>
 
 </table>
