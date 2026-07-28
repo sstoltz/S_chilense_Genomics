@@ -291,4 +291,13 @@ Calculates transition/transversion ratios and runs <code>ROHan</code> on individ
 </td>
 </tr>
 
+<tr>
+<td nowrap width="350"><b>summarize_rohan.sbatch</b></td>
+<td>
+Parses individual ROHan output files (*.summary.txt and corresponding *.mid.hmmrohl.gz files) to generate a single tab-delimited summary table (rohan_summary_herbarium.tsv). For each sample, the script extracts genome-wide heterozygosity (θ) estimates outside and including ROHs with their confidence intervals, the percentage of the genome inferred to be in ROHs, and summary statistics describing ROHs, including the number of ROHs, total ROH length, mean, median, and maximum ROH length. Samples with no detected ROHs are assigned zero values for all ROH statistics.
+</td>
+</tr>
+
+
+
 </table>
