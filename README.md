@@ -172,6 +172,46 @@ SLURM submission script used to execute
 
 
 <tr>
+<td nowrap width="350"><b>05_combineGVCFs.sbatch</b></td>
+<td>
+SLURM submission script used to execute
+<code>combineGVCFs_05-1.sh</code> and <code>LDprune-PopStructure-Demography_05-2.sh</code>.
+</td>
+</tr>
+
+<tr>
+<td nowrap width="350"><b>06_diversity_stats.sbatch</b></td>
+<td>
+SLURM submission script used to execute
+<code>diversity_stats_06.sh</code>.
+</td>
+</tr>
+
+<tr>
+<td nowrap width="350"><b>07_fst_stats.sbatch</b></td>
+<td>
+SLURM submission script used to execute
+<code>fst_stats_07.sh</code>.
+</td>
+</tr>
+
+<tr>
+<td nowrap width="350"><b>08_betascan_stats.sbatch</b></td>
+<td>
+SLURM submission script used to execute
+<code>betascan_stats_08.sh</code>.
+</td>
+</tr>
+
+<tr>
+<td nowrap width="350"><b>09_rohan_stats.sbatch</b></td>
+<td>
+SLURM submission script used to execute
+<code>rohan_stats_09.sh</code>.
+</td>
+</tr>
+
+<tr>
 <td nowrap width="350"><b>MD_addRGs_index_04.sh</b></td>
 <td>
 Adds read group information to aligned BAM files using Picard
