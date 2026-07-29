@@ -76,41 +76,41 @@ done
 #mkdir -p "$outdir"
 
 # Samples to run
-#samples="29
-#31
-#32
-#33
-#67
-#70
-#71
-#72
-#73
-#75
-#76
-#77
-#78
-#80
-#81
-#83
-#84
-#85
-#87
-#88
-#89
-#90
-#91
-#92
-#93
-#94
-#95"
+#samples="29_RG_MD
+#31_RG_MD
+#32_RG_MD
+#33_RG_MD
+#67_RG_MD
+#70_RG_MD
+#71_RG_MD
+#72_RG_MD
+#73_RG_MD
+#75_RG_MD
+#76_RG_MD
+#77_RG_MD
+#78_RG_MD
+#80_RG_MD
+#81_RG_MD
+#83_RG_MD
+#84_RG_MD
+#85_RG_MD
+#87_RG_MD
+#88_RG_MD
+#89_RG_MD
+#90_RG_MD
+#91_RG_MD
+#92_RG_MD
+#93_RG_MD
+#94_RG_MD
+#95_RG_MD"
 
 #run_rohan () {
 #
 #    sample=$1
 #    echo "Starting Rohan for sample ${sample} at $(date)"
-#    bam=${bamdir}/${sample}_RG_MD_Leehom_trim1bp.bam
-#    deam5p=$(find "$profiles" -name "${sample}_RG_MD_MA_Leehom_classic_*_5p.prof")
-#    deam3p=$(find "$profiles" -name "${sample}_RG_MD_MA_Leehom_classic_*_3p.prof")
+#    bam=${bamdir}/${sample}_Leehom_trim1bp.bam
+#    deam5p=$(find "$profiles" -name "${sample}_MA_Leehom_classic_*_5p.prof")
+#    deam3p=$(find "$profiles" -name "${sample}_MA_Leehom_classic_*_3p.prof")
 #    ./rohan/bin/rohan \
 #        -t 8 \
 #        --tstv 1.2464 \
