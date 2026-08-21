@@ -261,8 +261,8 @@ glactools bplink2acf --fai S_chilense_Hirise.fasta.fai merged.SChilense.noToco.o
 
 #Use glactools to convert acf to gross format by Fernando Racimo.
 #See popmap-herbsplit-1.txt file to see how it lists all individual names in column 1 and then all population names in column 2.
-glactools meld -f popmap-herbsplit-1.txt chilense.outgroup_noToco.acf > chilense.pop.outgroup.noToco.acf
-glactools acf2gross --noroot chilense.pop.outgroup.noToco.acf > chilense.outgroup.pop.gross.txt
+glactools meld -f popmap-herbsplit-1.txt chilense_noToco.acf > chilense.pop.noToco.acf
+glactools acf2gross --noroot chilense.pop.noToco.acf > chilense.outgroup.pop.gross.txt
 
 #Move into GRoSS directory is needed to run the GRoSS.R R script. 
 cd GRoSS
