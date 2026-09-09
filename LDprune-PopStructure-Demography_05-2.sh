@@ -1,3 +1,8 @@
+module load bcftools
+module load gatk
+module load vcftools
+module load admixture
+
 #Since the aDNA samples are impacted by post-mortem damage, and genotypes can have highly variable coverage across the genome, I will start by calculating depth
 #of variants for each individual. 
 
@@ -255,18 +260,49 @@ echo "Finished Treemix Runs"
 #####################################################################################################################
 # GRoSS
 #####################################################################################################################
-#Now here i make a .bed file using plink2 out of the vcf that not pruned so i can use it in GRoSS and then use glactools to convert from bed to acf.
-plink2 --vcf merged.aDNA.noToco.MaxDP42.outgroup.biallelic.12scaffolds.vcf.gz --make-bed --out merged.SChilense.noToco.outgroup.biallelic.12scaffolds
-glactools bplink2acf --fai S_chilense_Hirise.fasta.fai merged.SChilense.noToco.outgroup.biallelic.12scaffolds > chilense.outgroup_noToco.acf
+#Now here i use glactools to transform the vcf that not pruned into an acf which is then converted to the format needed for GRoSS.
+#I have to do this separately for the original vcf of southern coastal herbarium and field samples, and then for the outgroup samples.
+#And we need to modify the original vcf so that it has 12 chromosomes and no Tocopillo samples.
 
-#Use glactools to convert acf to gross format by Fernando Racimo.
+#First remove Tocopillo samples, only need to do this in original vcf, but make both biallelic: 
+#bcftools view -s ^94,129 -Oz -o modern.aDNA.noToco.vcf.gz SChilense.genotyped.SNP.Clean.MAF.MAXMiss.MinDP.MaxDP42.recode.dustmasked.headers.vcf.gz
+#bcftools index modern.aDNA.noToco.vcf.gz
+#bcftools view -H modern.aDNA.noToco.vcf.gz | wc -l
+#bcftools view -m2 -M2 modern.aDNA.noToco.vcf.gz \
+#              -Oz -o modern.aDNA.noToco.biallelic.vcf.gz
+#bcftools view -H modern.aDNA.noToco.biallelic.vcf.gz | wc -l
+#bcftools index modern.aDNA.noToco.biallelic.vcf.gz
+
+#bcftools view -m2 -M2 outgroup_collection/subset.polymorphic.vcf.gz \
+#              -Oz -o SHoutgroup.biallelic.vcf.gz
+#bcftools view -H SHoutgroup.biallelic.vcf.gz | wc -l
+#bcftools index SHoutgroup.biallelic.vcf.gz
+
+#Second, restrict to 12 chromosomes, do this for both original vcf and the outgroup vcf: 
+#bcftools view \
+#  -R top_scaffolds.txt \
+#  modern.aDNA.noToco.biallelic.vcf.gz \
+#  -Oz -o modern.aDNA.noToco.biallelic.12scaffolds.vcf.gz
+#bcftools index modern.aDNA.noToco.biallelic.12scaffolds.vcf.gz
+
+#bcftools view \
+#  -R top_scaffolds.txt \
+#  SHoutgroup.biallelic.vcf.gz \
+#  -Oz -o SHoutgroup.biallelic.12scaffolds.vcf.gz
+#bcftools index SHoutgroup.biallelic.12scaffolds.vcf.gz
+
+#Use glactools to create separate acfs: 
+#glactools vcfm2acf --fai S_chilense_Hirise.fasta.fai modern.aDNA.noToco.biallelic.12scaffolds.vcf.gz > modern.aDNA.noToco.biallelic.12scaffolds.acf
+#glactools vcfm2acf --fai S_chilense_Hirise.fasta.fai SHoutgroup.biallelic.12scaffolds.vcf.gz > SHoutgroup.biallelic.12scaffolds.acf
+
+
+#Use glactools to merge these acfs using glactools intersect: 
+#glactools intersect modern.aDNA.noToco.biallelic.12scaffolds.acf SHoutgroup.biallelic.12scaffolds.acf > chilense.outgroup_noToco.acf
+
 #See popmap-herbsplit-1.txt file to see how it lists all individual names in column 1 and then all population names in column 2.
-glactools meld -f popmap-herbsplit-1.txt chilense_noToco.acf > chilense.pop.noToco.acf
-glactools acf2gross --noroot chilense.pop.noToco.acf > chilense.outgroup.pop.gross.txt
+#glactools meld -f popmap-herbsplit-1.txt chilense.outgroup_noToco.acf > chilense.pop.outgroup.noToco.acf
+#glactools acf2gross --noroot chilense.pop.outgroup.noToco.acf > chilense.outgroup.pop.gross.txt
 
 #Move into GRoSS directory is needed to run the GRoSS.R R script. 
 cd GRoSS
-Rscript GRoSS.R -e ../chilense.outgroup.pop.gross.txt -r ../gross.noToco_m1_outgroup.input.graph -o ../chilense.noToco.m1.outgroup.noprune.gross.stats.tsv -s
-
-
-
+Rscript GRoSS.R -e ../chilense.outgroup.pop.gross.txt -r ../gross.noToco_m1_input.graph -o ../chilense.noToco.m1.outgroup.noprune.gross.stats.tsv -s
